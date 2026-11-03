@@ -104,6 +104,8 @@ class CalculandoTaxadeGestao:
         unmatched_control = tx_gestao[tx_gestao['VALOR'].isna()]['conta'].unique()
         unmatched_pl = tx_gestao[tx_gestao['Taxa_de_Gestão'].isna()]['conta'].unique()
 
+        tx_gestao['Taxa_de_Gestão'] = pd.to_numeric(tx_gestao['Taxa_de_Gestão'].astype(str).str.replace(',', '.', regex=False), errors='coerce')
+        
         tx_gestao['Tx_Gestão_Diaria'] = ((tx_gestao['Taxa_de_Gestão'] + 1) ** calculo_diario - 1) * 100
         tx_gestao['Valor_de_cobrança'] = round(tx_gestao['VALOR'] * (tx_gestao['Tx_Gestão_Diaria']) / 100, 2)
 
